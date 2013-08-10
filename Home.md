@@ -61,6 +61,18 @@ To learn how to make specific plots, like bar plots vs lines vs points, see the 
 
 Performs linear fitting via Ordinary Least Squares
 
+###.call(customFunction).
+calls programmer defined customFunction(next) with this=shared and first parameter "next"
+-  Important style request -- In your function's first line, please use:  `var shared = this;` 
+-  The data rows are then in shared.data.rows
+-  The meta data, if any, is in shared.data.meta
+-  next(), the first parameter supplied to your customFunction, can be called to go to the next task.  
+    * If you forget to call next and just return, thats ok too.
+    * If you need to defer the next task, e.g., for ajax, `return 'defer';` from customFunction
+-  To skip future middleware on an error, simply `throw "Oh No! My detailed error message goes here";`  
+
+If you refine a call customFunction enough for reuse, it can be set up as an extension very easily.
+
 ## defining extensions
 `CSV.extend(middlewareExtensions, sharedExtensions);`
 
