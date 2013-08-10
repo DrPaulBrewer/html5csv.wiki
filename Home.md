@@ -64,7 +64,7 @@ Performs linear fitting via Ordinary Least Squares
 ## defining extensions
 `CSV.extend(middlewareExtensions, sharedExtensions);`
 
-### A simple middleware extension to replace the data rows with the differences between rows, starting at 1
+### A simple middleware extension to numerically difference rows
 ```javascript
 var extension = {
     'diff':  function(){
@@ -87,3 +87,5 @@ var extension = {
 CSV.extend(extension); // attach to list of known middleware
 
 CSV.begin(datasource)...diff()....go();  // diff should now work
+
+```
