@@ -21,30 +21,30 @@ $('#someButton').on('click', handler);
 
 ## currently defined middleware
 
-###save(csvName)
+###.save(csvName).
 saves data in browser local storage or by ajax push if shared.ajaxMapper is defined
 
-###download(csvFileName)
+###.download(csvFileName).
 reformats data rows to a csv file and pushes file out the browser, as if it were a download
 works on recent Chrome and Firefox
 
-###push(newrow,..., )
+###.push(newrow,..., ).
 adds new rows to the internal data in shared.data.rows
 
-###hslice(filterSpec)
+###.hslice(filterSpec).
 filters the dataset to only include rows that pass the filter
 
-###appendCol(colName,coldataOrFunction, needRowPropsBoolean)
+###.appendCol(colName,coldataOrFunction, needRowPropsBoolean).
 appends a new column to all rows
 
-###table(divId,options,beginRowNumber,endRowNumber)
+###.table(divId,options,beginRowNumber,endRowNumber).
 creates an HTML table from the row data, first slicing on [beginRow, endRow)
 
-###editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback)
+###.editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback).
 create an editor 
 the editor is very basic and does not include adding or deleting rows
 
-###jqplot(plotSpecArray, afterCallback)
+###.jqplot(plotSpecArray, afterCallback).
 create one or more plots.  Calls optional afterCallback(plotsObject) after calling jqPlot
 
 `var plotSpecArray = [ [name1,pairs1,options1], ... ] // plotSpecArray is an array of triplets`
@@ -57,7 +57,7 @@ options1 is an Object of jqplot options, passed directly to jqplot
 
 To learn how to make specific plots, like bar plots vs lines vs points, see the jqPlot documentation.
 
-###ols(fitSpecArray)
+###.ols(fitSpecArray).
 
 Performs linear fitting via Ordinary Least Squares
 
