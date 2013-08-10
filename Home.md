@@ -1,4 +1,8 @@
-# html5csv.js defines a single global object CSV
+# html5csv.js 
+
+defines a single global object CSV
+
+useful for defining operations on tabular or matrix data 
 
 ## usage 
 
