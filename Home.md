@@ -22,12 +22,13 @@ $('#someButton').on('click', handler);
 ### optional finalCallback(e,D)
  If undefined, then `finalCallback = function(e,D){ if(e) console.log(e); }`
 
- `e` is the error/exception string, or null for no error
+ `e` is the error/exception string from CSV operations, or null for no error
  
- `D` is an object containing the row data and perhaps meta data
-
-`D.rows` contains the data rows as an array
-`D.meta` contains the meta data object, if any
+ `D` is an object supplied by CSV containing:
+-    the row data in `D.rows` 
+-    perhaps meta data in `D.meta`
+  
+ `D` will be `null` on error
 
 ## currently defined middleware
 
