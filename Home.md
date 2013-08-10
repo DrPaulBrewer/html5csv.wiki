@@ -19,6 +19,16 @@ handler();  // same as using ....go(finalCallback)
 $('#someButton').on('click', handler);
 ```
 
+### optional finalCallback(e,D)
+ If undefined, then `finalCallback = function(e,D){ if(e) console.log(e); }`
+
+ `e` is the error/exception string, or null for no error
+ 
+ `D` is an object containing the row data and perhaps meta data
+
+`D.rows` contains the data rows as an array
+`D.meta` contains the meta data object, if any
+
 ## currently defined middleware
 
 ###.save(csvName).
