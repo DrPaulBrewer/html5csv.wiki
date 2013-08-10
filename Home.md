@@ -72,7 +72,13 @@ create one or more plots.  Calls optional afterCallback(plotsObject) after calli
 
 name is a string giving the plot name, and is the key of the plotsObject returned to afterCallback
 
-pairs1 is an Array of Pairs, as in `[['x','y'],['x','z']]` to put `y vs x` and `z vs x` on the same axes
+pairs1 is an Array of Pairs, as in 
+
+```javascript
+[['x','y'],['x','z']]
+```
+
+ to put `y vs x` and `z vs x` on the same axes
 
 options1 is an Object of jqplot options, passed directly to jqplot
 
