@@ -44,6 +44,13 @@ adds new rows to the internal data in shared.data.rows
 
 ###.hslice(filterSpec).
 filters the dataset to only include rows that pass the filter
+always keeps header row
+
+filterSpec = {colName1: [low,high], colName2: [low,high], ...}
+
+The default is to apply a range test.
+
+If either low or high is null, that part of the test is omitted.
 
 ###.appendCol(colName,coldataOrFunction, needRowPropsBoolean).
 appends a new column to all rows
