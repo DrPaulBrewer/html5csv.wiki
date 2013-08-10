@@ -44,9 +44,12 @@ adds new rows to the internal data in shared.data.rows
 
 ###.hslice(filterSpec).
 filters the dataset to only include rows that pass the filter
-always keeps header row
 
-filterSpec = {colName1: [low,high], colName2: [low,high], ...}
+always keeps the header row
+
+`filterSpec = {colName1: [low,high], colName2: [low,high], ...}`
+
+where `colName1` is a string column name from the header row.
 
 The default is to apply a range test.
 
