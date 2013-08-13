@@ -46,18 +46,31 @@ works on recent Chrome and Firefox
 ###.push(newrow,..., ).
 adds new rows to the internal data in shared.data.rows
 
-###.hslice(filterSpec).
+###.hslice(beginRowNumber,endRowNumber).
 filters the dataset to only include rows that pass the filter
+the header is preserved as row 0
 
+###.hslice(filterObject).
 always keeps the header row
 
-`filterSpec = {colName1: [low,high], colName2: [low,high], ...}`
+`filterObject = {colName1: [low,high], colName2: [low,high], ...}`
+in the object, range restrictions on zero or more columns are defined.  
+You may set low or high to 'null' to obtain a one sided test. 
+
+or
+
+`filterObject = [ [low,high], [low,high], ..., [low,high] ] `
+where in the array form the number of pairs must match the number of columns
+in the header row.  
 
 where `colName1` is a string column name from the header row.
 
-The default is to apply a range test.
+The default is to apply an inclusive range test, i.e. to test that 
+low <= value && value <= high
 
-If either low or high is null, that part of the test is omitted.
+If either low or high is null, the test becomes one sided.
+If low and high are the same value, then both are tests are performed and
+the result is an equality test.
 
 ###.appendCol(colName,coldataOrFunction, needRowPropsBoolean).
 appends a new column to all rows
