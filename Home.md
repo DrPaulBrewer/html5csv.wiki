@@ -100,21 +100,26 @@ example: `options.table = { border: 1 }` sets standard HTML table border
 `options.theadtr` ---> sets attributes for the single `<tr>` tag for the header
 
 `options.th` --> sets attributes for the `<th>` tag 
+
    can be a literal or callback(i,j,v) where i is the row=0, j=col, v=value
 
 `options.tbody` ---> sets attributes for `<tbody>` tag
 
 `options.tr` ---> sets attributes for the `<tr>` tags for the data rows
+
    can be a liteal or callback(i) where i is the row number
 
 `options.td` ---> sets attributes for the `<td>` tags for data cells
+
    can be a literal or callback(i,j,v) 
 
 `options.cell` --> if defined, overrides cell contents
+
    if defined, must be a callback(i,j,v)
 
 ###.editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback).
 create an editor 
+
 the editor is very basic and does not include adding or deleting rows
 
 ###.jqplot(plotSpecArray, afterCallback).
