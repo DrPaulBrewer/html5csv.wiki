@@ -51,7 +51,9 @@ filters the dataset to only include rows that pass the filter
 the header is preserved as row 0
 
 ###.hslice(filterObject).
-always keeps the header row
+Filters the rows based on lower and/or upper limits for one or more columns
+
+Currently assumes row 0 is a header row and keeps this header row.
 
 `filterObject = {colName1: [low,high], colName2: [low,high], ...}`
 in the object, range restrictions on zero or more columns are defined.  
@@ -60,7 +62,7 @@ You may set low or high to 'null' to obtain a one sided test.
 or
 
 `filterObject = [ [low,high], [low,high], ..., [low,high] ] `
-where in the array form the number of pairs must match the number of columns
+where in the array of pair arrays form the number of pairs must match the number of columns
 in the header row.  
 
 where `colName1` is a string column name from the header row.
@@ -77,6 +79,39 @@ appends a new column to all rows
 
 ###.table(divId,options,beginRowNumber,endRowNumber).
 creates an HTML table from the row data, first slicing on [beginRow, endRow)
+
+divId is an id of the div where the table is to be created.  If the divId is not found in
+the document, then it will be created and appended to the end of document.body
+
+options is an object defining table options to the internal routine makeTable
+
+Many of these options will take a callback function instead of a string literal.
+
+`options.table` ---> HTML attributes supplied as  `<table attributes > `
+
+example: `options.table = { border: 1 }` sets standard HTML table border
+
+`options.caption` ---> sets content for caption with `<caption>content</caption>`
+
+`options.header` ---> if truthy, or options.thead is present, put row zero in header tags
+
+`options.thead` ---> sets attributes for `<thead>` tag
+
+`options.theadtr` ---> sets attributes for the single `<tr>` tag for the header
+
+`options.th` --> sets attributes for the `<th>` tag 
+   can be a literal or callback(i,j,v) where i is the row=0, j=col, v=value
+
+`options.tbody` ---> sets attributes for `<tbody>` tag
+
+`options.tr` ---> sets attributes for the `<tr>` tags for the data rows
+   can be a liteal or callback(i) where i is the row number
+
+`options.td` ---> sets attributes for the `<td>` tags for data cells
+   can be a literal or callback(i,j,v) 
+
+`options.cell` --> if defined, overrides cell contents
+   if defined, must be a callback(i,j,v)
 
 ###.editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback).
 create an editor 
