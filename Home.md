@@ -74,8 +74,37 @@ If either low or high is null, the test becomes one sided.
 If low and high are the same value, then both are tests are performed and
 the result is an equality test.
 
-###.appendCol(colName,coldataOrFunction, needRowPropsBoolean).
+###.appendCol(colName, colData, optional 'strict').
+appends a new column of data to all rows
+
+`colName`: If string, the name of the new column.  This name is pushed to the header row. 
+
+If `colName` is not type string, then colName is ignored and the data is treated as headerless.
+
+`colData`: an array of data
+
+If the 3rd parameter is `'strict'`, then the following error is thrown if `colData.length` does not equal
+to the number of data rows in the data set. (total rows - 1 for the header if present).
+
+`throw "CSV: addCol new columnn data length "+colOrFunc.length+" needed "+(rows.length-h)`
+
+This error will cause the rest of the middleware to be skipped and the `go()` or `finalize()` `finalCallback` will be called with e set to the error text 
+
+If the 3rd parameter is `undefined`,  then the length check is not performed, and in the event of a length
+mismatch then elements of `colData` are cyclically reused in order to fill out the number of data rows required.
+
+###.appendCol(colName, colDataFunction, needRowPropsBoolean).
 appends a new column to all rows
+
+`colName`: If string, the name of the new column.  This name is pushed to the header row. 
+
+`colDataFunction`: a `function(i, row)` that provides the column value for row i 
+
+`needRowPropsBoolean`: 
+
+   if true, the `row` is supplied to `colDataFunction` as an `object` with keys equal to the header row names
+
+   if false, the `row` is supplied to `colDataFunction` as an `array` containing the values of the existing columns for that row.
 
 ###.table(divId,options,beginRowNumber,endRowNumber).
 creates an HTML table from the row data, first slicing on [beginRow, endRow)
