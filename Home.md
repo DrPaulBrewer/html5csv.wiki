@@ -4,6 +4,10 @@ defines a single global object CSV
 
 useful for defining operations on tabular or matrix data 
 
+## CSV.begin(data, options)..middleware...go(finalCallback);
+
+For begin and a tutorial, please see the [README.md](https://github.com/DrPaulBrewer/html5csv/blob/master/README.md) file on the main page
+
 ## usage 
 
 ### can chain as many "middleware" calls as you like, go begins execution of the chain
