@@ -168,6 +168,8 @@ pairs1 is an Array of Pairs, as in
 
 options1 is an Object of jqplot options, passed directly to jqplot
 
+[jsFiddle Example of sine and cosine plot and data table](http://jsfiddle.net/DrPaulBrewer/XaGUd/)
+
 To learn how to make specific plots, like bar plots vs lines vs points, see the jqPlot documentation.
 
 ###.ols(fitSpecArray).
