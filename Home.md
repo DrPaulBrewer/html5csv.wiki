@@ -168,7 +168,7 @@ precallback -- optional -- function(tableOptions) -- callback with parameter equ
 onCell -- optional -- function(rowNum,colNum,newVal,shared.data) -- callback with parameters pertinent to a user editing event -- the table row and column number, the value entered by the user, and the previous 
 shared.data object.  This callback overrides the default behavior which would roughly correspond to `shared.data.rows[rowNum][colNum] = newVal`, therefore if provided the callback must arrange to update the shared.data.rows if updating the data for subsequent middleware is desirable.
 
- ###.jqplot(plotSpecArray, afterCallback).
+###.jqplot(plotSpecArray, afterCallback).
 create one or more plots.  Calls optional afterCallback(plotsObject) after calling jqPlot
 
 `var plotSpecArray = [ [name1,pairs1,options1], ... ] // plotSpecArray is an array of triplets`
