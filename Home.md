@@ -170,7 +170,7 @@ options1 is an Object of jqplot options, passed directly to jqplot
 
 [jsFiddle Example of sine and cosine plot and data table](http://jsfiddle.net/DrPaulBrewer/XaGUd/)
 
-To learn how to make specific plots, like bar plots vs lines vs points, see the jqPlot documentation.
+To learn how to make specific plots, like bar plots vs lines vs points, see [jqPlot's](http://www.jqplot.com/) [documentation](http://www.jqplot.com/docs/files/jqplot-core-js.html) and [examples](http://www.jqplot.com/deploy/dist/examples/).
 
 ###.ols(fitSpecArray).
 
