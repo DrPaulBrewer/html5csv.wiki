@@ -151,7 +151,24 @@ create an editor
 
 the editor is very basic and does not include adding or deleting rows
 
-###.jqplot(plotSpecArray, afterCallback).
+divID  The id of an existing div to be emptied and filled by html5csv with the editor's HTML. 
+
+If the div does not exist, it will be created and appended to document.body
+
+headerBool -- optional -- true if data.rows[0] should be treated as a header row
+
+beginRowNumber -- optional -- the beginning row number of the editing window
+
+If beginRowNumber is `undefined` then row 0 or 1 will be used depending on whether there is a header.
+
+endRowNumber -- optional -- the end row number of the editing window
+
+precallback -- optional -- function(tableOptions) -- callback with parameter equal to the table Options object.  This object may be modified by the user supplied callback to change behaviors.  After returning, tableOptions is passed to `table` internally for generating HTML to render the table.  
+
+onCell -- optional -- function(rowNum,colNum,newVal,shared.data) -- callback with parameters pertinent to a user editing event -- the table row and column number, the value entered by the user, and the previous 
+shared.data object.  This callback overrides the default behavior which would roughly correspond to `shared.data.rows[rowNum][colNum] = newVal`, therefore if provided the callback must arrange to update the shared.data.rows if updating the data for subsequent middleware is desirable.
+
+ ###.jqplot(plotSpecArray, afterCallback).
 create one or more plots.  Calls optional afterCallback(plotsObject) after calling jqPlot
 
 `var plotSpecArray = [ [name1,pairs1,options1], ... ] // plotSpecArray is an array of triplets`
