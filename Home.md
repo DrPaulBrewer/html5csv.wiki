@@ -191,7 +191,44 @@ To learn how to make specific plots, like bar plots vs lines vs points, see [jqP
 
 ###.ols(fitSpecArray).
 
-Performs linear fitting via Ordinary Least Squares
+Performs linear fitting via [Ordinary Least Squares](http://en.wikipedia.org/wiki/Ordinary_least_squares)
+
+`fitSpecArray=[fit1,fit2,fit3]` is an array of fits to perform
+
+Each fit is a 3 element array `fit=[fitname, fitdep, fitindep]` where:
+
+    `fitname` is a string you choose to identify the fit
+
+    `fitdep` is a string giving the column name (from the header col) for the dependent variable data
+
+        The dependent variable is the one you are trying to analyze or predict. This is the "y" data.
+
+    `fitindep` is an array of strings, functions, or other identifiers for independent variables
+   
+       The independent variables are the ones you think are useful as explanations.
+
+       The array `fitindep` is passed to `shared.submatrix(null, fitindep)` to create the independent
+variable matrix X for the Ordinary Least Squares calculations.  If an array element is a string, the corresponding column is taken from the CSV data in shared.data.rows.   If an array element is a number, a constant column is created (useful for modelling a constant term or intercept).  If an array element is a _function_ `F`, then `F(i,j,rows[i])` is called, `looping i=1...(L-1)`.   
+
+        Each fit is evaluated independently, so that ordinary math errors in one fit (such as caused by singular matrices when there is autocollinearity among the independent variables)  will not influence the execution of other fits.  
+
+        Each fit places a fit result object in `shared.data.fit`, which can be accessed from `call` middleware or in the `finalCallback(e,D)` function of go/finalize as `D.fit`.  
+
+        A successful fit result object for an individual fit looks like this:
+
+`{ name: fitname, dep: fitdep, indep: fitindep, beta: BETA}` 
+   where `fitname`, `fitdep`, and `fitindep` are the same as above and copied from the call to ols;
+
+   and `BETA` is an array with `beta.length = fitindep.length` where the j-th element corresponds to the
+j-th coefficient of a linear model multiplying the j-th column from `fitindep` 
+
+   On error, beta is undefined or null and an `error` string is defined.  Math errors in fit do not skip subsequent middleware or cause an error invocation of finalCallback.  The primary math error is when two columns are identical, or close to being identical, so that the XtX matrix is not invertible. This is also called multicollearity or autocollinearity.
+
+
+   Example:  There are examples and unit tests of ols of in the test, near the end of the file [qtestcsv.js](https://github.com/DrPaulBrewer/html5csv/blob/master/qtestcsv.js) 
+
+   Possible Future Enhancements:  Residuals e^2 and Goodness of fit R^2 is straightforward to calculate once beta is known, but is not currently performed in the library.  Confidence intervals on beta, such as provided by R or other stats software, can be dangerous in the hands of untrained people because the conditions under which they would be valid can be violated by [heteroskedasticity](http://en.wikipedia.org/wiki/Heteroscedasticity) or other deviations from the standard normal model of ordinary least squares. There are well known tests for some of these deviations.
+   
 
 ###.call(customFunction).
 calls programmer defined customFunction(next) with this=shared and first parameter "next"
