@@ -168,7 +168,7 @@ precallback -- optional -- function(tableOptions) -- callback with parameter equ
 onCell -- optional -- function(rowNum,colNum,newVal,shared.data) -- callback with parameters pertinent to a user editing event -- the table row and column number, the value entered by the user, and the previous 
 shared.data object.  This callback overrides the default behavior which would roughly correspond to `shared.data.rows[rowNum][colNum] = newVal`, therefore if provided the callback must arrange to update the shared.data.rows if updating the data for subsequent middleware is desirable.
 
-###.jqplot(plotSpecArray, afterCallback).
+###.jqplot(plotSpecArray, afterCallback).  _requires loading jqplot -- usually multiple js + css files_
 create one or more plots.  Calls optional afterCallback(plotsObject) after calling jqPlot
 
 `var plotSpecArray = [ [name1,pairs1,options1], ... ] // plotSpecArray is an array of triplets`
@@ -189,7 +189,7 @@ options1 is an Object of jqplot options, passed directly to jqplot
 
 To learn how to make specific plots, like bar plots vs lines vs points, see [jqPlot's](http://www.jqplot.com/) [documentation](http://www.jqplot.com/docs/files/jqplot-core-js.html) and [examples](http://www.jqplot.com/deploy/dist/examples/).
 
-###.ols(fitSpecArray).
+###.ols(fitSpecArray).   _requires loading the numeric.js file_
 
 Performs linear fitting via [Ordinary Least Squares](http://en.wikipedia.org/wiki/Ordinary_least_squares)
 
