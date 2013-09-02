@@ -268,6 +268,8 @@ pca current creates a pca object in data with the following fields:
 - data.pca.adjX: data matrix after demean/scale adjustment
 - data.pca.svd:  singular value decomposition of data matrix, from numeric.js
 
+If you generate a CSV file with columns a,b,c you can try reading it into the [PCA Example](http://jsfiddle.net/DrPaulBrewer/uUgHd/)
+
 ###.call(customFunction).
 calls programmer defined customFunction(next) with this=shared and first parameter "next"
 -  Important style request -- In your function's first line, please use:  `var shared = this;` 
