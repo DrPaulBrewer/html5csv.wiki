@@ -238,7 +238,7 @@ Example:  There are examples and unit tests of ols of in the test, near the end 
 
 Possible Future Enhancements:  Residuals e^2 and Goodness of fit R^2 is straightforward to calculate once beta is known, but is not currently performed in the library.  Confidence intervals on beta, such as provided by R or other stats software, can be dangerous in the hands of untrained people because the conditions under which they would be valid can be violated by [heteroskedasticity](http://en.wikipedia.org/wiki/Heteroscedasticity) or other deviations from the standard normal model of ordinary least squares. There are well known tests for some of these deviations.
    
-###.csv(indep, options).
+###.pca(indep, options).
 
 Perform [Principal Component Analysis](http://en.wikipedia.org/wiki/Principal_component_analysis) of selected columns
 
