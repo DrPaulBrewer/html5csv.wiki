@@ -238,6 +238,34 @@ Example:  There are examples and unit tests of ols of in the test, near the end 
 
 Possible Future Enhancements:  Residuals e^2 and Goodness of fit R^2 is straightforward to calculate once beta is known, but is not currently performed in the library.  Confidence intervals on beta, such as provided by R or other stats software, can be dangerous in the hands of untrained people because the conditions under which they would be valid can be violated by [heteroskedasticity](http://en.wikipedia.org/wiki/Heteroscedasticity) or other deviations from the standard normal model of ordinary least squares. There are well known tests for some of these deviations.
    
+###.csv(indep, options).
+
+Perform [Principal Component Analysis](http://en.wikipedia.org/wiki/Principal_component_analysis) of selected columns
+
+Requires numeric.js to be loaded
+
+indep -- an array of column names
+
+options -- optional object
+
+options.center: 1 if the data in each column should be demeaned
+
+options.scale:  1 if the data in each column should be scaled to have unit variance
+
+Note: if options.scale is 1 and options.center is set to 0 or undefined, a column mean of 0 will be assumed and used for calculating column variance irregardless of the empirical column mean
+
+options.newcols: an array of new column names.  Columns providing the PCs of the data will be column appended to the CSV data, in new columns using these names.  If there are 3 names in options.newcols, the first 3 PCs will be appended.  The actual names are up to the user. 
+
+side effects:  
+
+pca current creates a pca object in data with the following fields:
+
+- data.pca.indep: the arrary indep supplied to pca of input column names
+- data.pca.options: the options object supplied to pca
+- data.pca.C : calculated column centers
+- data.pca.V : calculated column variances
+- data.pca.adjX: data matrix after demean/scale adjustment
+- data.pca.svd:  singular value decomposition of data matrix, from numeric.js
 
 ###.call(customFunction).
 calls programmer defined customFunction(next) with this=shared and first parameter "next"
