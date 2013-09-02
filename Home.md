@@ -240,7 +240,7 @@ Possible Future Enhancements:  Residuals e^2 and Goodness of fit R^2 is straight
    
 ###.pca(indep, options).
 
-Perform [Principal Component Analysis](http://en.wikipedia.org/wiki/Principal_component_analysis) of selected columns
+Perform [Principal Component Analysis](http://en.wikipedia.org/wiki/Principal_component_analysis) of selected columns.  Calculation methodology is based on SVD and comparable with that in R's `prcomp` function.
 
 Requires numeric.js to be loaded
 
@@ -257,6 +257,7 @@ Note: if options.scale is 1 and options.center is set to 0 or undefined, a colum
 options.newcols: an array of new column names.  Columns providing the PCs of the data will be column appended to the CSV data, in new columns using these names.  If there are 3 names in options.newcols, the first 3 PCs will be appended.  The actual names are up to the user. 
 
 side effects:  
+
 
 pca current creates a pca object in data with the following fields:
 
