@@ -48,6 +48,7 @@ adds new rows to the internal data in shared.data.rows
 
 ###.hslice(beginRowNumber,endRowNumber).
 filters the dataset to only include rows that pass the filter
+
 the header is preserved as row 0
 
 ###.hslice(filterObject).
