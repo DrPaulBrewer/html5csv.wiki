@@ -40,8 +40,9 @@ $('#someButton').on('click', handler);
 saves data in browser local storage or by ajax push if shared.ajaxMapper is defined
 
 ###.download(csvFileName).
-reformats data rows to a csv file and pushes file out the browser, as if it were a download
-works on recent Chrome and Firefox
+reformats data rows to a csv file and pushes file out the browser, as if it were a download.
+
+Works on recent Chrome and Firefox
 
 ###.push(newrow,..., ).
 adds new rows to the internal data in shared.data.rows
@@ -58,12 +59,13 @@ Currently assumes row 0 is a header row and keeps this header row.
 
 `filterObject = {colName1: [low,high], colName2: [low,high], ...}`
 in the object, range restrictions on zero or more columns are defined.  
+
 You may set low or high to 'null' to obtain a one sided test. 
 
 or
 
 `filterObject = [ [low,high], [low,high], ..., [low,high] ] `
-where in the array of pair arrays form the number of pairs must match the number of columns
+where in the array of pair arrays, the number of pairs must match the number of columns
 in the header row.  
 
 where `colName1` is a string column name from the header row.
@@ -72,6 +74,7 @@ The default is to apply an inclusive range test, i.e. to test that
 low <= value && value <= high
 
 If either low or high is null, the test becomes one sided.
+
 If low and high are the same value, then both are tests are performed and
 the result is an equality test.
 
