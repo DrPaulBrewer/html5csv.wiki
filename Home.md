@@ -36,23 +36,23 @@ $('#someButton').on('click', handler);
 
 ## currently defined middleware
 
-###.save(csvName).
+### .save(csvName).
 saves data in browser local storage or by ajax push if shared.ajaxMapper is defined
 
-###.download(csvFileName).
+### .download(csvFileName).
 reformats data rows to a csv file and pushes file out the browser, as if it were a download.
 
 Works on recent Chrome and Firefox
 
-###.push(newrow,..., ).
+### .push(newrow,..., ).
 adds new rows to the internal data in shared.data.rows
 
-###.hslice(beginRowNumber,endRowNumber).
+### .hslice(beginRowNumber,endRowNumber).
 filters the dataset to only include rows that pass the filter
 
 the header is preserved as row 0
 
-###.hslice(filterObject).
+### .hslice(filterObject).
 Filters the rows based on lower and/or upper limits for one or more columns
 
 Currently assumes row 0 is a header row and keeps this header row.
@@ -78,7 +78,7 @@ If either low or high is null, the test becomes one sided.
 If low and high are the same value, then both are tests are performed and
 the result is an equality test.
 
-###.appendCol(colName, colData, optional 'strict').
+### .appendCol(colName, colData, optional 'strict').
 appends a new column of data to all rows
 
 `colName`: If string, the name of the new column.  This name is pushed to the header row. 
@@ -97,7 +97,7 @@ This error will cause the rest of the middleware to be skipped and the `go()` or
 If the 3rd parameter is `undefined`,  then the length check is not performed, and in the event of a length
 mismatch then elements of `colData` are cyclically reused in order to fill out the number of data rows required.
 
-###.appendCol(colName, colDataFunction, needRowPropsBoolean).
+### .appendCol(colName, colDataFunction, needRowPropsBoolean).
 appends a new column to all rows
 
 `colName`: If string, the name of the new column.  This name is pushed to the header row. 
@@ -110,7 +110,7 @@ appends a new column to all rows
 
    if false, the `row` is supplied to `colDataFunction` as an `array` containing the values of the existing columns for that row.
 
-###.table(divId,options,beginRowNumber,endRowNumber).
+### .table(divId,options,beginRowNumber,endRowNumber).
 creates an HTML table from the row data, first slicing on [beginRow, endRow)
 
 divId is an id of the div where the table is to be created.  If the divId is not found in
@@ -150,7 +150,7 @@ example: `options.table = { border: 1 }` sets standard HTML table border
 
    if defined, must be a callback(i,j,v)
 
-###.editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback).
+### .editor(divId,headerBool,beginRowNumber,endRowNumber,precallback,onCellCallback).
 create an editor 
 
 the editor is very basic and does not include adding or deleting rows
@@ -172,7 +172,7 @@ precallback -- optional -- function(tableOptions) -- callback with parameter equ
 onCell -- optional -- function(rowNum,colNum,newVal,shared.data) -- callback with parameters pertinent to a user editing event -- the table row and column number, the value entered by the user, and the previous 
 shared.data object.  This callback overrides the default behavior which would roughly correspond to `shared.data.rows[rowNum][colNum] = newVal`, therefore if provided the callback must arrange to update the shared.data.rows if updating the data for subsequent middleware is desirable.
 
-###.jqplot(plotSpecArray, afterCallback). 
+### .jqplot(plotSpecArray, afterCallback). 
 
  _requires loading jqplot -- usually multiple js + css files_
 
@@ -196,7 +196,7 @@ options1 is an Object of jqplot options, passed directly to jqplot
 
 To learn how to make specific plots, like bar plots vs lines vs points, see [jqPlot's](http://www.jqplot.com/) [documentation](http://www.jqplot.com/docs/files/jqplot-core-js.html) and [examples](http://www.jqplot.com/deploy/dist/examples/).
 
-###.ols(fitSpecArray).  
+### .ols(fitSpecArray).  
 
  _requires loading the numeric.js file_
 
@@ -242,7 +242,7 @@ Example:  There are examples and unit tests of ols of in the test, near the end 
 
 Possible Future Enhancements:  Residuals e^2 and Goodness of fit R^2 is straightforward to calculate once beta is known, but is not currently performed in the library.  Confidence intervals on beta, such as provided by R or other stats software, can be dangerous in the hands of untrained people because the conditions under which they would be valid can be violated by [heteroskedasticity](http://en.wikipedia.org/wiki/Heteroscedasticity) or other deviations from the standard normal model of ordinary least squares. There are well known tests for some of these deviations.
    
-###.pca(indep, options).
+### .pca(indep, options).
 
 Perform [Principal Component Analysis](http://en.wikipedia.org/wiki/Principal_component_analysis) of selected columns.  Calculation methodology is based on SVD and comparable with that in R's `prcomp` function.
 
@@ -274,7 +274,7 @@ pca current creates a pca object in data with the following fields:
 
 Example: If you generate a CSV file with columns a,b,c you can try reading it into this [PCA Example](http://jsfiddle.net/DrPaulBrewer/uUgHd/)
 
-###.call(customFunction).
+### .call(customFunction).
 calls programmer defined customFunction(next) with this=shared and first parameter "next"
 -  Important style request -- In your function's first line, please use:  `var shared = this;` 
 -  The data rows are then in shared.data.rows
